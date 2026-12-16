@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>امبراطورية البيض - OH & BEMO</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: #141c26;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      min-width: 290px;
+      height: 100vh;
+      max-height: 920px;
+      display: flex;
+      flex-direction: column;
+      background: #84c454;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .title-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .title-screen.hidden {
+      display: none !important;
+    }
+
+    .title-logo-img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 3px solid #fde047;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .title-name {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .dev-badge {
+      background: rgba(45, 212, 191, 0.14);
+      border: 1.5px solid #2dd4bf;
+      color: #99f6e4;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .play-start-btn {
+      margin-top: 8px;
+      background: linear-gradient(180deg, #4ade80, #16a34a);
+      color: #052e16;
+      border: 2px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 13px 34px;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #15803d;
+    }
+
+    .title-sub-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .top-hud {
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      border-bottom: 2px solid #cbd5e1;
+      z-index: 10;
+    }
+
+    .pill-currency {
+      background: #e2e8f0;
+      border-radius: 999px;
+      padding: 3px 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 11.5px;
+      direction: ltr;
+      white-space: nowrap;
+    }
+
+    .pill-btn {
+      background: #22c55e;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-weight: 900;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-chip {
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 4px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mini-chip.rebirth {
+      background: #e11d48;
+    }
+
+    .factory-viewport {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: pan-y;
+    }
+
+    .inline-upg-box {
+      position: absolute;
+      background: rgba(15, 23, 42, 0.94);
+      border: 2px solid #fde047;
+      border-radius: 14px;
+      padding: 8px;
+      z-index: 15;
+      width: 198px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .inline-upg-box.hidden {
+      display: none !important;
+    }
+
+    .inline-upg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #fde047;
+      gap: 4px;
+    }
+
+    .inline-close {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .inline-sub {
+      font-size: 10px;
+      color: #bae6fd;
+      line-height: 1.3;
+    }
+
+    .inline-btn {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .inline-btn.val { background: #fbbf24; color: #1c1917; }
+    .inline-btn.spd { background: #38bdf8; color: #082f49; }
+    .inline-btn:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
+
+    .side-float-left, .side-float-right {
+      position: absolute;
+      top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 8;
+    }
+
+    .side-float-left { left: 8px; }
+    .side-float-right { right: 8px; }
+
+    .float-icon-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(15, 23, 42, 0.82);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .float-icon-btn span.ico {
+      font-size: 17px;
+      line-height: 1.1;
+    }
+
+    .bottom-bar {
+      background: #1e293b;
+      padding: 8px 10px 10px;
+      border-top: 2px solid #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      z-index: 10;
+    }
+
+    .collect-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #fbbf24, #f59e0b);
+      border: 2px solid #fef08a;
+      border-radius: 14px;
+      padding: 8px 12px;
+      color: #1c1917;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #b45309;
+      text-align: center;
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .nav-btn {
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 7px 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-btn.highlight {
+      background: #22c55e;
+      color: #052e16;
+      border-color: #86efac;
+    }
+
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.78);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 25;
+      padding: 8px;
+    }
+
+    .modal-backdrop.hidden {
+      display: none !important;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-height: 82vh;
+      background: #16202e;
+      border: 2px solid #334155;
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .modal-sheet.shop-theme {
+      background: #f59e0b;
+      border-color: #fef08a;
+      color: #0f172a;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+      padding-bottom: 8px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 15px;
+      color: #fbbf24;
+    }
+
+    .shop-theme .modal-header h3 {
+      color: #1e293b;
+    }
+
+    .close-btn {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 2px;
+    }
+
+    .section-ribbon {
+      background: #e11d48;
+      color: #fff;
+      text-align: center;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .shop-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .shop-pack-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .pack-top { font-size: 11px; font-weight: 900; }
+    .pack-art { font-size: 22px; }
+    .pack-sub { font-size: 11px; font-weight: 800; color: #475569; }
+
+    .gem-buy-pill {
+      width: 100%;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .gem-buy-pill:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .egg-index-card {
+      background: #1e2b3d;
+      border: 1.5px solid #334155;
+      border-radius: 12px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .egg-index-card.secret-card {
+      border-color: #2dd4bf;
+      background: rgba(45, 212, 191, 0.12);
+    }
+
+    .rarity-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .r-common { background: #475569; color: #f1f5f9; }
+    .r-uncommon { background: #16a34a; color: #fff; }
+    .r-rare { background: #2563eb; color: #fff; }
+    .r-legendary { background: #d97706; color: #fff; }
+    .r-secret { background: #0d9488; color: #ccfbf1; border: 1px solid #5eead4; }
+
+    .card {
+      background: #1e2b3d;
+      border: 1px solid #314561;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-info { flex: 1; min-width: 0; }
+    .card-info h4 { margin: 0 0 3px 0; font-size: 13px; }
+    .card-info p { margin: 0; font-size: 11px; color: #cbd5e1; line-height: 1.4; }
+
+    .follow-banner {
+      background: rgba(45, 212, 191, 0.14);
+      border: 1.5px solid #2dd4bf;
+      color: #99f6e4;
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.5;
+    }
+
+    .ability-tag {
+      display: inline-block;
+      margin-top: 4px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid #38bdf8;
+      color: #bae6fd;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .action-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      min-width: 90px;
+      background: #22c55e;
+      color: #052e16;
+      white-space: nowrap;
+    }
+
+    .action-btn.gold { background: #fbbf24; color: #1c1917; }
+    .action-btn.gem { background: #38bdf8; color: #082f49; }
+    .action-btn.blue { background: #60a5fa; color: #0f172a; }
+    .action-btn.rose { background: #f43f5e; color: #fff; }
+    .action-btn:disabled { background: #334155; color: #94a3b8; cursor: not-allowed; }
+
+    .code-row { display: flex; gap: 6px; }
+    .code-input {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: #fff;
+      font-weight: 800;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .toast {
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid #fbbf24;
+      color: #fef08a;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+      max-width: 92%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div id="titleScreen" class="title-screen">
+      <img src="logo.png" alt="امبراطورية البيض" class="title-logo-img" />
+      <h1 id="titleGameName" class="title-name">امبراطورية البيض</h1>
+      <div class="dev-badge">تحت تطوير OH & BEMO</div>
+      <button id="playStartBtn" class="play-start-btn" onclick="startGameFromTitle()">ابدأ اللعب</button>
+      <div class="title-sub-actions">
+        <button id="titleLangBtn" class="mini-chip" onclick="toggleLang()">EN</button>
+        <button id="titleSettingsBtn" class="mini-chip" onclick="openModal('settings')">⚙️ الإعدادات</button>
+      </div>
+    </div>
+
+    <div class="top-hud">
+      <div class="pill-currency">
+        <span>💎</span>
+        <span id="gemDisplay">0</span>
+        <button class="pill-btn" onclick="playSfx('click'); openModal('shop')">+</button>
+      </div>
+
+      <div class="pill-currency">
+        <span>💵</span>
+        <span id="cashDisplay">$0</span>
+        <button class="pill-btn" onclick="playSfx('click'); openModal('chickens')">+</button>
+      </div>
+
+      <div class="pill-currency">
+        <span>🔵</span>
+        <span id="researchDisplay">0</span>
+        <button class="pill-btn" style="background:#3b82f6;" onclick="playSfx('click'); openModal('research')">🔬</button>
+      </div>
+
+      <div class="top-actions">
+        <button id="rebirthChip" class="mini-chip rebirth" onclick="playSfx('click'); openModal('rebirth')">♻️ 0</button>
+        <button class="mini-chip" onclick="playSfx('click'); openModal('settings')">⚙️</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <div class="factory-viewport">
+      <canvas id="factoryCanvas"></canvas>
+
+      <div id="inlineUpgradeBox" class="inline-upg-box hidden">
+        <div class="inline-upg-head">
+          <span id="inlineHenName">دجاجة #1</span>
+          <button class="inline-close" onclick="playSfx('click'); hideInlineUpgrade()">✕</button>
+        </div>
+        <div id="inlineHenAbility" class="inline-sub">قدرة خاصة</div>
+        <button id="inlineValBtn" class="inline-btn val" onclick="upgradeSelectedVal()">
+          <span id="inlineValLabel">💰 قيمة (Lv.1)</span>
+          <span id="inlineValCost">$12</span>
+        </button>
+        <button id="inlineSpdBtn" class="inline-btn spd" onclick="upgradeSelectedSpd()">
+          <span id="inlineSpdLabel">⚡ سرعة (Lv.1)</span>
+          <span id="inlineSpdCost">$18</span>
+        </button>
+      </div>
+
+      <div class="side-float-left">
+        <button class="float-icon-btn" onclick="playSfx('click'); openModal('chickens')">
+          <span class="ico">🐔</span>
+          <span id="ownedCountBadge">1/55</span>
+        </button>
+        <button class="float-icon-btn" onclick="playSfx('click'); openModal('index')">
+          <span class="ico">📖</span>
+          <span id="lblIndexShort">فهرس</span>
+        </button>
+        <button class="float-icon-btn" onclick="playSfx('click'); openModal('research')">
+          <span class="ico">🔬</span>
+          <span id="lblResearchShort">أبحاث</span>
+        </button>
+      </div>
+
+      <div class="side-float-right">
+        <button class="float-icon-btn" onclick="playSfx('click'); openModal('daily')">
+          <span class="ico">📅</span>
+          <span id="lblDailyShort">يومي</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <button id="collectBtn" class="collect-btn" onclick="collectBoxCash()">
+        💵 <span id="boxCashDisplay">$0</span> — COLLECT
+      </button>
+      <div class="nav-row">
+        <button class="nav-btn highlight" onclick="playSfx('click'); openModal('chickens')" id="navChickens">🐔 55 دجاجة</button>
+        <button class="nav-btn" onclick="playSfx('click'); openModal('index')" id="navIndex">📖 الفهرس</button>
+        <button class="nav-btn" onclick="playSfx('click'); openModal('shop')" id="navShop">💎 المتجر</button>
+        <button class="nav-btn" onclick="playSfx('click'); openModal('rebirth')" id="navRebirth">♻️ Rebirth</button>
+        <button class="nav-btn" onclick="playSfx('click'); openModal('codes')" id="navCodes">🎟️ أكواد</button>
+      </div>
+    </div>
+
+    <div id="modal-settings" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'settings')">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 id="settingsModalTitle">⚙️ الإعدادات</h3>
+          <button class="close-btn" onclick="playSfx('click'); closeModal('settings')">✕</button>
+        </div>
+        <div class="modal-body" id="settingsModalBody"></div>
+      </div>
+    </div>
+
+    <div id="modal-research" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'research')">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 id="researchModalTitle">🔬 مركز الأبحاث</h3>
+          <button class="close-btn" onclick="playSfx('click'); closeModal('research')">✕</button>
+        </div>
+        <div class="modal-body" id="researchModalBody"></div>
+      </div>
+    </div>
+
+    <div id="modal-offline" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'offline')">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 id="offlineModalTitle">💤 أرباح الغياب</h3>
+          <button class="close-btn" onclick="playSfx('click'); closeModal('offline')">✕</button>
+        </div>
+        <div class="modal-body" id="offlineModalBody"></div>
+      </div>
+    </div>
+
+    <div id="modal-index" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'index')">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 id="indexModalTitle">📖 فهرس أنواع البيض</h3>
+          <button class="close-btn" onclick="playSfx('click'); closeModal('index')">✕</button>
+        </div>
+        <div class="modal-body" id="indexModalBody"></div>
+      </div>
+    </div>
+
+    <div id="modal-chickens" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'chickens')">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 id="chickensModalTitle">🐔 حظيرة الدجاج (55 نوع بقدرات خاصة)</h3>
+          <button class="close-btn" onclick="playSfx('click'); closeModal('chickens')">✕</button>
+        </div>
+        <div class="modal-body" id="chickensModalBody"></div>
+      </div>
+    </div>
+
+    <div id="modal-shop" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'shop')">
+      <div class="modal-sheet shop-theme">
+        <div class="modal-header">
+          <h3 id="shopModalTitle">💎 متجر الألماس</h3>
+          <button class="close-btn" onclick="playSfx('click'); closeModal('shop')">✕</button>
+        </div>
+        <div class="modal-body" id="shopModalBody"></div>
+      </div>
+    </div>
+
+    <div id="modal-codes" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'codes')">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 id="codesModalTitle">🎟️ الأكواد</h3>
+          <button class="close-btn" onclick="playSfx('click'); closeModal('codes')">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="code-row">
+            <input id="codeInput" class="code-input" type="text" placeholder="CODE" />
+            <button class="action-btn" onclick="redeemCode()" id="redeemBtn">تفعيل</button>
+          </div>
+          <div class="follow-banner">تابع قناة OH &amp; BEMO كل يوم كود جديد</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-daily" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'daily')">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3 id="dailyModalTitle">📅 جوائز تسجيل الدخول اليومي</h3>
+          <button class="close-btn" onclick="playSfx('click'); closeModal('daily')">✕</button>
+        </div>
+        <div class="modal-body" id="dailyModalBody"></div>
+      </div>
+    </div>
+
+    <div id="modal-rebirth" class="modal-backdrop hidden" onclick="closeModalOnBg(event, 'rebirth')">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h3>♻️ إعادة الحياة (Rebirth)</h3>
+          <button class="close-btn" onclick="playSfx('click'); closeModal('rebirth')">✕</button>
+        </div>
+        <div class="modal-body" id="rebirthModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const sfxAudio = {
+      click: new Audio("click.mp3"),
+      money: new Audio("money.mp3"),
+      error: new Audio("ERORE.mp3")
+    };
+    const bgmAudio = new Audio("songs.mp3");
+    bgmAudio.loop = false;
+    bgmAudio.volume = 1.0;
+
+    const BGM_REPEAT_INTERVAL_MS = 22 * 60 * 1000;
+    let bgmRepeatTimer = null;
+
+    function replayBgmFromStart() {
+      if (!save.musicEnabled) return;
+      try {
+        bgmAudio.currentTime = 0;
+        bgmAudio.play().catch(() => {});
+      } catch (_) {}
+    }
+
+    function startBgm22MinSchedule() {
+      clearInterval(bgmRepeatTimer);
+      bgmRepeatTimer = setInterval(() => {
+        if (save.musicEnabled) {
+          replayBgmFromStart();
+        }
+      }, BGM_REPEAT_INTERVAL_MS);
+    }
+
+    function playSfx(type) {
+      const a = sfxAudio[type];
+      if (!a) return;
+      try {
+        a.currentTime = 0;
+        a.play().catch(() => {});
+      } catch (_) {}
+    }
+
+    function syncBgmState() {
+      if (save.musicEnabled) {
+        if (bgmAudio.paused) {
+          bgmAudio.play().catch(() => {});
+        }
+        startBgm22MinSchedule();
+      } else {
+        bgmAudio.pause();
+        clearInterval(bgmRepeatTimer);
+        bgmRepeatTimer = null;
+      }
+    }
+
+    const REWARD_CODES = {
+      PEMO1ZXC: { cash: 99000000, gems: 99000000, label: "🎉 +99M Cash & +99M 💎" },
+      DOUBLECASH: { cash2xSec: 60, label: "💰 2x Cash (60s)" },
+      DOUBLEGEM: { gem2xSec: 60, label: "💎 2x Gems (60s)" },
+      FREEGEMS: { gems: 500, label: "💎 +500 Gems" },
+      HENKING: { cash: 250000, gems: 120, label: "🐔 +$250K & +120 💎" },
+      BMOSECRET: { gems: 200, research: 150, label: "👾 +200 💎 & 🔵 +150" },
+      ROYALNEST: { cash: 1500000, gems: 250, label: "👑 +$1.5M & +250 💎" },
+      TURBOBELT: { cash2xSec: 120, research: 90, label: "⚙️ 2x Cash (2m) & 🔵 +90" },
+      DIAMONDSTORM: { cash: 10000000, gems: 800, label: "💎 +800 💎 & +$10M" },
+      GOLDEMPIRE: { cash: 50000000, gems: 1200, research: 200, label: "🏆 +$50M, +1,200 💎 & 🔵 +200" },
+      FLASHRUSH: { cash: 5000000, gem2xSec: 180, label: "⚡ +$5M & 2x Gems (3m)" },
+      MEGAJACKPOT: { cash: 500000000, gems: 3000, label: "🎰 +$500M & +3,000 💎" },
+      SUNRISEHEN: { cash: 18000, gems: 35, label: "🌅 +$18K & +35 💎" },
+      IRONCOOP: { cash: 45000, gems: 55, label: "🛡️ +$45K & +55 💎" },
+      SILVERYOLK: { cash: 95000, gems: 75, label: "🥚 +$95K & +75 💎" },
+      EMERALDCLAW: { cash: 180000, gems: 95, label: "💚 +$180K & +95 💎" },
+      SAPPHIREWING: { cash: 360000, gems: 130, label: "💙 +$360K & +130 💎" },
+      RUBYCREST: { cash: 720000, gems: 165, label: "❤️ +$720K & +165 💎" },
+      CRIMSONBEAK: { cash: 1400000, gems: 210, label: "🔥 +$1.4M & +210 💎" },
+      FROSTFEATHER: { cash: 2800000, gems: 260, label: "❄️ +$2.8M & +260 💎" },
+      STORMCROWN: { cash: 5600000, gems: 320, label: "⛈️ +$5.6M & +320 💎" },
+      SHADOWSHELL: { cash: 11200000, gems: 390, label: "🌑 +$11.2M & +390 💎" },
+      SOLARFLARE: { cash: 22400000, gems: 470, label: "☀️ +$22.4M & +470 💎" },
+      LUNARTIDE: { cash: 44800000, gems: 560, label: "🌙 +$44.8M & +560 💎" },
+      NEBULARUSH: { cash: 89600000, gems: 670, label: "🌌 +$89.6M & +670 💎" },
+      COSMICTHRONE: { cash: 179200000, gems: 800, label: "🚀 +$179.2M & +800 💎" },
+      TITANFORGE: { cash: 358400000, gems: 950, label: "🔨 +$358.4M & +950 💎" },
+      PHOENIXSPARK: { cash: 716800000, gems: 1150, label: "🦅 +$716.8M & +1,150 💎" },
+      OMEGAVALLEY: { cash: 1200000000, gems: 1400, label: "♾️ +$1.2B & +1,400 💎" },
+      QUANTUMGEAR: { gems: 140, research: 40, label: "🔬 +140 💎 & 🔵 +40" },
+      LABSPARK: { gems: 190, research: 60, label: "🧪 +190 💎 & 🔵 +60" },
+      CYBERHATCH: { gems: 240, research: 85, label: "🤖 +240 💎 & 🔵 +85" },
+      NEONFARM: { gems: 310, research: 115, label: "💡 +310 💎 & 🔵 +115" },
+      HYPERPULSE: { gems: 390, research: 145, label: "📡 +390 💎 & 🔵 +145" },
+      ASTROLAB: { gems: 480, research: 180, label: "🛸 +480 💎 & 🔵 +180" },
+      CHRONOWARP: { gems: 590, research: 220, label: "⏳ +590 💎 & 🔵 +220" },
+      VORTEXCORE: { gems: 720, research: 265, label: "🌀 +720 💎 & 🔵 +265" },
+      ZENITHMIND: { gems: 880, research: 315, label: "🧠 +880 💎 & 🔵 +315" },
+      INFINITYLAB: { gems: 1100, research: 400, label: "✨ +1,100 💎 & 🔵 +400" },
+      QUICKYOLK: { cash2xSec: 90, gems: 70, label: "⚡ 2x Cash (90s) & +70 💎" },
+      SPEEDNEST: { cash2xSec: 150, gems: 110, label: "🏃 2x Cash (150s) & +110 💎" },
+      BLITZCOOP: { cash2xSec: 240, gems: 160, label: "💨 2x Cash (4m) & +160 💎" },
+      SONICFEVER: { cash2xSec: 360, gems: 220, label: "🔊 2x Cash (6m) & +220 💎" },
+      HYPERFEVER: { cash2xSec: 600, gems: 300, label: "🔥 2x Cash (10m) & +300 💎" },
+      GEMBLOOM: { gem2xSec: 90, cash: 200000, label: "💠 2x Gems (90s) & +$200K" },
+      CRYSTALSURGE: { gem2xSec: 150, cash: 850000, label: "🔮 2x Gems (150s) & +$850K" },
+      PRISMNOVA: { gem2xSec: 240, cash: 3200000, label: "🌈 2x Gems (4m) & +$3.2M" },
+      STARDUSTGEM: { gem2xSec: 360, cash: 14000000, label: "🌟 2x Gems (6m) & +$14M" },
+      AURORAGEM: { gem2xSec: 600, cash: 65000000, label: "✨ 2x Gems (10m) & +$65M" },
+      SULTANCLUCK: { cash: 9500000, gems: 420, label: "🕌 +$9.5M & +420 💎" },
+      MONARCHEGG: { cash: 28000000, gems: 640, label: "⚜️ +$28M & +640 💎" },
+      SOVEREIGNHEN: { cash: 75000000, gems: 920, label: "🗡️ +$75M & +920 💎" },
+      IMPERIALYOLK: { cash: 190000000, gems: 1350, label: "🏅 +$190M & +1,350 💎" },
+      DYNASTYCOOP: { cash: 420000000, gems: 1900, label: "🏛️ +$420M & +1,900 💎" },
+      LEGENDCROWN: { cash: 950000000, gems: 2750, label: "👑 +$950M & +2,750 💎" }
+    };
+
+    const EGG_TYPES_INDEX = [
+      { id: "common", rarity: "common", nameAr: "بيضة عادية", nameEn: "Plain Egg", rAr: "شائع", rEn: "Common", mult: 1, color: "#fef9c3" },
+      { id: "uncommon", rarity: "uncommon", nameAr: "بيضة خضراء", nameEn: "Sprout Egg", rAr: "غير شائع", rEn: "Uncommon", mult: 2, color: "#86efac" },
+      { id: "rare", rarity: "rare", nameAr: "بيضة زرقاء", nameEn: "Sapphire Egg", rAr: "نادر", rEn: "Rare", mult: 5, color: "#60a5fa" },
+      { id: "legendary", rarity: "legendary", nameAr: "بيضة ذهبية ملكية", nameEn: "Royal Gold Egg", rAr: "أسطوري", rEn: "Legendary", mult: 20, color: "#fbbf24" },
+      { id: "bmo_secret", rarity: "secret", nameAr: "بيضة BMO السرية", nameEn: "Secret BMO Egg", rAr: "سري (نادر جداً)", rEn: "Secret (Ultra Rare)", mult: 120, color: "#5eead4" }
+    ];
+
+    const ABILITIES = [
+      { key: "gold20", ar: "فرصة 20% لبيضة ذهبية (3x)", en: "20% Golden Egg (3x)" },
+      { key: "twin15", ar: "فرصة 15% لإنتاج بيضتين معاً", en: "15% Twin Eggs" },
+      { key: "gem12", ar: "فرصة 12% لإسقاط +3 ألماس", en: "12% +3 Gems Drop" },
+      { key: "rush18", ar: "فرصة 18% لبيضة سريعة فورية", en: "18% Instant Rush Egg" },
+      { key: "mega10", ar: "فرصة 10% لبيضة ملكية (5x)", en: "10% Royal Egg (5x)" }
+    ];
+
+    const ACCESSORY_TYPES = ["none", "hat", "crown", "halo", "horns", "visor"];
+    const BODY_COLORS = [
+      "#ffffff", "#fde68a", "#fed7aa", "#bae6fd", "#fde047",
+      "#f9a8d4", "#c4b5fd", "#6ee7b7", "#fda4af", "#93c5fd",
+      "#fca5a5", "#d8b4fe", "#5eead4", "#fcd34d", "#1e293b"
+    ];
+    const CUSHION_COLORS = ["#38bdf8", "#fb7185", "#a78bfa", "#34d399", "#fbbf24", "#f472b6"];
+
+    const PREFIX_AR = [
+      "دجاجة الحارة", "دجاجة السوق", "دجاجة المزرعة", "دجاجة النخبة", "الدجاجة الذهبية",
+      "دجاجة الياقوت", "دجاجة الزمرد", "دجاجة البرق", "دجاجة النار", "دجاجة الجليد",
+      "دجاجة السلطان", "دجاجة الكريستال", "دجاجة النجوم", "دجاجة المجرة", "دجاجة الفجر",
+      "دجاجة الليل", "دجاجة الأساطير", "دجاجة الملوك", "دجاجة الألماس", "دجاجة التنين",
+      "دجاجة السحاب", "دجاجة الرعد", "دجاجة الشمس", "دجاجة القمر", "دجاجة الكنز",
+      "دجاجة الفرسان", "دجاجة القلعة", "دجاجة المحيط", "دجاجة الصحراء", "دجاجة الغابة",
+      "دجاجة الساموراي", "دجاجة النينجا", "دجاجة الفايكنج", "دجاجة السايبر", "دجاجة النيون",
+      "دجاجة البلاتين", "دجاجة التيتانيوم", "دجاجة الفضاء", "دجاجة الزمن", "دجاجة القدر",
+      "دجاجة العنقاء", "دجاجة الأبطال", "دجاجة الإمبراطور", "دجاجة العرش", "دجاجة الخلود",
+      "دجاجة السديم", "دجاجة الكون", "دجاجة اللانهاية", "دجاجة القمة", "دجاجة النور",
+      "دجاجة البركان", "دجاجة الألماس الأزرق", "دجاجة التاج الذهبي", "دجاجة المليار", "إمبراطورة المصنع"
+    ];
+
+    const CHICKENS = [];
+    for (let i = 0; i < 55; i++) {
+      let price = 0;
+      let baseValue = 1;
+      let baseIntervalMs = 8000;
+
+      if (i === 0) {
+        price = 0;
+        baseValue = 1;
+        baseIntervalMs = 8000;
+      } else if (i === 1) {
+        price = 2300;
+        baseValue = 12;
+        baseIntervalMs = 5500;
+      } else if (i === 2) {
+        price = 40000;
+        baseValue = 40;
+        baseIntervalMs = 4200;
+      } else if (i === 3) {
+        price = 500000;
+        baseValue = 300;
+        baseIntervalMs = 3200;
+      } else if (i === 4) {
+        price = 6000000;
+        baseValue = 1500;
+        baseIntervalMs = 2400;
+      } else {
+        price = Math.round(6000000 * Math.pow(2.45, i - 4));
+        baseValue = Math.round(1500 * Math.pow(2.15, i - 4));
+        baseIntervalMs = Math.max(650, Math.round(2400 * Math.pow(0.965, i - 4)));
+      }
+
+      CHICKENS.push({
+        id: i,
+        nameAr: `#${i + 1} ${PREFIX_AR[i]}`,
+        nameEn: `#${i + 1} Factory Hen Tier ${i + 1}`,
+        price,
+        baseValue,
+        baseIntervalMs,
+        ability: ABILITIES[i % ABILITIES.length],
+        bodyColor: BODY_COLORS[i % BODY_COLORS.length],
+        cushionColor: CUSHION_COLORS[i % CUSHION_COLORS.length],
+        accessory: ACCESSORY_TYPES[i % ACCESSORY_TYPES.length]
+      });
+    }
+
+    const DAILY_REWARDS = [
+      { day: 1, cash: 500, gems: 25 },
+      { day: 2, cash: 5000, gems: 60 },
+      { day: 3, cash: 50000, gems: 120 },
+      { day: 4, cash: 500000, gems: 250 },
+      { day: 5, cash: 5000000, gems: 500 },
+      { day: 6, cash: 25000000, gems: 1000 }
+    ];
+
+    const STORAGE_KEY = "egg_factory_oh_bemo_v1";
+
+    function createDefaultSave() {
+      return {
+        lang: "ar",
+        musicEnabled: true,
+        cash: 0,
+        boxCash: 0,
+        gems: 0,
+        researchCoins: 0,
+        eggsTotal: 0,
+        rebirths: 0,
+        buildingPermits: 0,
+        lastSavedAt: Date.now(),
+        researchUpgrades: {
+          beltSpeed: 0,
+          eggValue: 0,
+          rarityLuck: 0,
+          idleBoost: 0
+        },
+        chickensState: {
+          0: { owned: true, valLvl: 1, spdLvl: 1 }
+        },
+        unlockedEggs: { common: true },
+        eggCounts: { common: 0, uncommon: 0, rare: 0, legendary: 0, bmo_secret: 0 },
+        decor1: false,
+        decor2: false,
+        usedCodes: [],
+        dailyClaimed: [],
+        lastDailyAt: 0
+      };
+    }
+
+    let save = Object.assign(createDefaultSave(), JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"));
+    if (!save.chickensState || !save.chickensState[0]) {
+      save.chickensState = { 0: { owned: true, valLvl: 1, spdLvl: 1 } };
+    }
+    if (!save.researchUpgrades) {
+      save.researchUpgrades = { beltSpeed: 0, eggValue: 0, rarityLuck: 0, idleBoost: 0 };
+    }
+    if (!save.unlockedEggs) save.unlockedEggs = { common: true };
+    if (!save.eggCounts) save.eggCounts = { common: 0, uncommon: 0, rare: 0, legendary: 0, bmo_secret: 0 };
+    if (!Array.isArray(save.usedCodes)) save.usedCodes = [];
+
+    let activeInlineHenId = null;
+    let inlineAnchorWorldY = 0;
+
+    let scrollY = 0;
+    let isDraggingScroll = false;
+    let dragStartY = 0;
+    let dragMoved = false;
+
+    let cash2xUntil = 0;
+    let gem2xUntil = 0;
+    let pendingOfflineCash = 0;
+    let pendingOfflineSec = 0;
+
+    const chickenTimers = {};
+    let beltOffset = 0;
+    let mainBeltEggs = [];
+    let sideBeltEggs = [];
+    let floatingTexts = [];
+    let chickenHitboxes = [];
+    let permitHitbox = null;
+    let toastTimeout = null;
+
+    const canvas = document.getElementById("factoryCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function persist() {
+      save.lastSavedAt = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function startGameFromTitle() {
+      playSfx("click");
+      document.getElementById("titleScreen").classList.add("hidden");
+      syncBgmState();
+      checkOfflineEarnings();
+    }
+
+    function formatNum(n) {
+      if (!isFinite(n)) return "∞";
+      if (n >= 1e33) return (n / 1e33).toFixed(2) + "Dc";
+      if (n >= 1e30) return (n / 1e30).toFixed(2) + "No";
+      if (n >= 1e27) return (n / 1e27).toFixed(2) + "Oc";
+      if (n >= 1e24) return (n / 1e24).toFixed(2) + "Sp";
+      if (n >= 1e21) return (n / 1e21).toFixed(2) + "Sx";
+      if (n >= 1e18) return (n / 1e18).toFixed(2) + "Qi";
+      if (n >= 1e15) return (n / 1e15).toFixed(2) + "Qa";
+      if (n >= 1e12) return (n / 1e12).toFixed(2) + "T";
+      if (n >= 1e9) return (n / 1e9).toFixed(2) + "B";
+      if (n >= 1e6) return (n / 1e6).toFixed(2) + "M";
+      if (n >= 1e3) return (n / 1e3).toFixed(1) + "K";
+      return Math.floor(n).toLocaleString();
+    }
+
+    function getChickenState(id) {
+      if (!save.chickensState[id]) {
+        save.chickensState[id] = { owned: false, valLvl: 1, spdLvl: 1 };
+      }
+      return save.chickensState[id];
+    }
+
+    function getOwnedChickenIds() {
+      return CHICKENS.filter((c) => getChickenState(c.id).owned).map((c) => c.id);
+    }
+
+    function getGlobalCashMult(now = performance.now()) {
+      const researchValMult = 1 + (save.researchUpgrades.eggValue || 0) * 0.2;
+      let m = (1 + save.rebirths * 1.0) * (1 + save.buildingPermits * 0.25) * researchValMult;
+      if (save.decor1) m *= 1.3;
+      if (save.decor2) m *= 1.6;
+      if (now < cash2xUntil) m *= 2;
+      return m;
+    }
+
+    function getGlobalGemMult(now = performance.now()) {
+      return now < gem2xUntil ? 2 : 1;
+    }
+
+    function getChickenEggValue(id, now = performance.now()) {
+      const ch = CHICKENS[id];
+      const st = getChickenState(id);
+      const valGrowth = Math.pow(1.25, st.valLvl - 1) + (st.valLvl - 1) * 0.8;
+      return Math.max(1, Math.round(ch.baseValue * valGrowth * getGlobalCashMult(now)));
+    }
+
+    function getChickenIntervalMs(id) {
+      const ch = CHICKENS[id];
+      const st = getChickenState(id);
+      const beltBonus = Math.pow(0.96, save.researchUpgrades.beltSpeed || 0);
+      return Math.max(180, Math.round(ch.baseIntervalMs * Math.pow(0.92, st.spdLvl - 1) * beltBonus));
+    }
+
+    function getValUpgradeCost(id) {
+      const ch = CHICKENS[id];
+      const st = getChickenState(id);
+      const base = Math.max(10, Math.round(ch.price * 0.15) || 12);
+      return Math.round(base * Math.pow(1.42, st.valLvl - 1));
+    }
+
+    function getSpdUpgradeCost(id) {
+      const ch = CHICKENS[id];
+      const st = getChickenState(id);
+      const base = Math.max(15, Math.round(ch.price * 0.2) || 18);
+      return Math.round(base * Math.pow(1.48, st.spdLvl - 1));
+    }
+
+    function getTotalIncomePerSec(now = performance.now()) {
+      return getOwnedChickenIds().reduce((sum, id) => {
+        const val = getChickenEggValue(id, now);
+        const sec = getChickenIntervalMs(id) / 1000;
+        return sum + val / sec;
+      }, 0);
+    }
+
+    function getPermitCost() {
+      return Math.round(8000 * Math.pow(3.2, save.buildingPermits));
+    }
+
+    function getResearchCost(key) {
+      const lvl = save.researchUpgrades[key] || 0;
+      const baseMap = { beltSpeed: 25, eggValue: 30, rarityLuck: 50, idleBoost: 40 };
+      return Math.round((baseMap[key] || 30) * Math.pow(1.65, lvl));
+    }
+
+    function rollEggRarity() {
+      const luckLvl = save.researchUpgrades.rarityLuck || 0;
+      const luckBoost = 1 + luckLvl * 0.25;
+      const r = Math.random();
+      if (r < 0.006 * luckBoost) return EGG_TYPES_INDEX[4];
+      if (r < 0.046 * luckBoost) return EGG_TYPES_INDEX[3];
+      if (r < 0.166 * luckBoost) return EGG_TYPES_INDEX[2];
+      if (r < 0.416) return EGG_TYPES_INDEX[1];
+      return EGG_TYPES_INDEX[0];
+    }
+
+    function checkOfflineEarnings() {
+      const elapsedSec = Math.floor((Date.now() - (save.lastSavedAt || Date.now())) / 1000);
+      if (elapsedSec >= 10) {
+        const cappedSec = Math.min(elapsedSec, 86400);
+        const idleMult = 0.5 * (1 + (save.researchUpgrades.idleBoost || 0) * 0.25);
+        const earned = Math.round(getTotalIncomePerSec() * cappedSec * idleMult);
+        if (earned > 0) {
+          pendingOfflineCash = earned;
+          pendingOfflineSec = cappedSec;
+          renderOfflineModal();
+          document.getElementById("modal-offline").classList.remove("hidden");
+        }
+      }
+      persist();
+    }
+
+    function renderOfflineModal() {
+      const isEn = save.lang === "en";
+      const mins = Math.max(1, Math.floor(pendingOfflineSec / 60));
+      document.getElementById("offlineModalTitle").textContent = isEn ? "💤 Idle Earnings" : "💤 أرباح الغياب";
+      document.getElementById("offlineModalBody").innerHTML = `
+        <div class="card">
+          <div class="card-info">
+            <h4>${isEn ? `Away for ~${mins} min` : `كنت بعيداً لحوالي ${mins} دقيقة`}</h4>
+            <p>${isEn ? "Earned Cash:" : "الفلوس المتراكمة:"} <strong>$${formatNum(pendingOfflineCash)}</strong></p>
+          </div>
+          <button class="action-btn gold" onclick="claimOfflineCash(1)">
+            ${isEn ? "Claim" : "استلام"}
+          </button>
+        </div>
+        <div class="card">
+          <div class="card-info">
+            <h4>💎 ${isEn ? "Double Idle Cash (2x)" : "مضاعفة أرباح الغياب (2x)"}</h4>
+            <p>${isEn ? "Get:" : "ستحصل على:"} <strong>$${formatNum(pendingOfflineCash * 2)}</strong></p>
+          </div>
+          <button class="action-btn gem" ${save.gems < 60 ? "disabled" : ""} onclick="claimOfflineCash(2)">
+            60 💎
+          </button>
+        </div>
+      `;
+    }
+
+    function claimOfflineCash(mult) {
+      if (mult === 2) {
+        if (save.gems < 60) {
+          playSfx("error");
+          return;
+        }
+        save.gems -= 60;
+      }
+      playSfx("money");
+      const total = pendingOfflineCash * mult;
+      save.cash += total;
+      pendingOfflineCash = 0;
+      persist();
+      closeModal("offline");
+      showToast(`💤 +$${formatNum(total)}!`);
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = Math.max(300, Math.floor(rect.width));
+      canvas.height = Math.max(360, Math.floor(rect.height));
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function produceEggForChicken(id, now) {
+      const ch = CHICKENS[id];
+      const ab = ch.ability.key;
+      let count = 1;
+      let abilityMult = 1;
+
+      if (ab === "twin15" && Math.random() < 0.15) {
+        count = 2;
+      } else if (ab === "gold20" && Math.random() < 0.20) {
+        abilityMult = 3;
+      } else if (ab === "mega10" && Math.random() < 0.10) {
+        abilityMult = 5;
+      } else if (ab === "gem12" && Math.random() < 0.12) {
+        save.gems += 3 * getGlobalGemMult(now);
+      } else if (ab === "rush18" && Math.random() < 0.18) {
+        chickenTimers[id] = now - getChickenIntervalMs(id) * 0.6;
+      }
+
+      for (let c = 0; c < count; c++) {
+        save.eggsTotal += 1;
+        const is500 = save.eggsTotal % 500 === 0;
+        const is60 = !is500 && save.eggsTotal % 60 === 0;
+        const milestoneMult = is500 ? 50 : is60 ? 5 : 1;
+
+        if (is500) {
+          const g = 25 * getGlobalGemMult(now);
+          save.gems += g;
+          showToast(`🔥 500 بيضة! x50 + ${g}💎`);
+        } else if (is60) {
+          const g = 5 * getGlobalGemMult(now);
+          save.gems += g;
+          showToast(`⭐ 60 بيضة! x5 + ${g}💎`);
+        }
+
+        const eggType = rollEggRarity();
+        save.unlockedEggs[eggType.id] = true;
+        save.eggCounts[eggType.id] = (save.eggCounts[eggType.id] || 0) + 1;
+
+        if (eggType.id === "bmo_secret") {
+          showToast(save.lang === "en" ? "👾 SECRET BMO EGG FOUND! (x120)" : "👾 ظهرت بيضة BMO السرية النادرة جداً! (x120)");
+        }
+
+        const totalMult = abilityMult * milestoneMult * eggType.mult;
+        const value = getChickenEggValue(id, now) * totalMult;
+
+        sideBeltEggs.push({
+          chickenId: id,
+          progress: 0,
+          value,
+          mult: totalMult,
+          eggTypeId: eggType.id,
+          color: eggType.color,
+          accessory: ch.accessory
+        });
+      }
+    }
+
+    function updateSimulation(now) {
+      const ownedIds = getOwnedChickenIds();
+
+      for (const id of ownedIds) {
+        if (chickenTimers[id] === undefined) chickenTimers[id] = now;
+        const interval = getChickenIntervalMs(id);
+        if (now - chickenTimers[id] >= interval) {
+          chickenTimers[id] = now;
+          produceEggForChicken(id, now);
+        }
+      }
+
+      const beltSpeedFactor = 1 + (save.researchUpgrades.beltSpeed || 0) * 0.1;
+      beltOffset = (beltOffset + 1.15 * beltSpeedFactor) % 26;
+
+      for (let i = sideBeltEggs.length - 1; i >= 0; i--) {
+        const se = sideBeltEggs[i];
+        se.progress += 0.024 * beltSpeedFactor;
+        if (se.progress >= 1) {
+          const idx = ownedIds.indexOf(se.chickenId);
+          const rowY = getChickenRowWorldY(idx);
+          mainBeltEggs.push({
+            y: rowY + 8,
+            xJitter: (Math.random() - 0.5) * 32,
+            value: se.value,
+            mult: se.mult,
+            eggTypeId: se.eggTypeId,
+            color: se.color,
+            accessory: se.accessory
+          });
+          floatingTexts.push({
+            x: canvas.width * 0.54,
+            y: rowY - scrollY,
+            text: se.eggTypeId === "bmo_secret" ? `👾 BMO +$${formatNum(se.value)}` : `+$${formatNum(se.value)}`,
+            alpha: 1,
+            color: se.eggTypeId === "bmo_secret" ? "#5eead4" : "#ffffff"
+          });
+          sideBeltEggs.splice(i, 1);
+        }
+      }
+
+      const collectorWorldY = getCollectorWorldY(ownedIds.length);
+      for (let i = mainBeltEggs.length - 1; i >= 0; i--) {
+        const me = mainBeltEggs[i];
+        me.y += 1.25 * beltSpeedFactor;
+        if (me.y >= collectorWorldY) {
+          save.boxCash += me.value;
+          mainBeltEggs.splice(i, 1);
+        }
+      }
+
+      for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        const ft = floatingTexts[i];
+        ft.y -= 0.7;
+        ft.alpha -= 0.015;
+        if (ft.alpha <= 0) floatingTexts.splice(i, 1);
+      }
+
+      positionInlineUpgradeBox();
+      updateHudValues();
+    }
+
+    function getChickenRowWorldY(index) {
+      return 86 + index * 104;
+    }
+
+    function getCollectorWorldY(ownedCount) {
+      return Math.max(canvas.height - 95, 86 + ownedCount * 104 + 78);
+    }
+
+    function drawAccessory(x, y, type, scale = 1) {
+      if (type === "none") return;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      if (type === "hat") {
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(-7, -11, 14, 7);
+        ctx.fillRect(-10, -5, 20, 2.5);
+      } else if (type === "crown") {
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath();
+        ctx.moveTo(-7, -4);
+        ctx.lineTo(-7, -11);
+        ctx.lineTo(-2, -7);
+        ctx.lineTo(0, -12);
+        ctx.lineTo(2, -7);
+        ctx.lineTo(7, -11);
+        ctx.lineTo(7, -4);
+        ctx.closePath();
+        ctx.fill();
+      } else if (type === "halo") {
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, -10, 7, 2.8, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (type === "horns") {
+        ctx.fillStyle = "#f87171";
+        ctx.beginPath();
+        ctx.moveTo(-6, -5);
+        ctx.lineTo(-9, -12);
+        ctx.lineTo(-2, -6);
+        ctx.moveTo(6, -5);
+        ctx.lineTo(9, -12);
+        ctx.lineTo(2, -6);
+        ctx.fill();
+      } else if (type === "visor") {
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillRect(-7, -6, 14, 4);
+      }
+      ctx.restore();
+    }
+
+    function drawEggOrBMO(x, y, radius, color, eggTypeId, accessory) {
+      if (eggTypeId === "bmo_secret") {
+        const w = radius * 2.2;
+        const h = radius * 2.5;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = "#4fd1c5";
+        ctx.beginPath();
+        ctx.roundRect(-w / 2, -h / 2, w, h, 6);
+        ctx.fill();
+        ctx.strokeStyle = "#0f766e";
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        ctx.fillStyle = "#cbeafe";
+        ctx.beginPath();
+        ctx.roundRect(-w * 0.36, -h * 0.34, w * 0.72, h * 0.36, 3);
+        ctx.fill();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(-w * 0.14, -h * 0.18, 1.6, 0, Math.PI * 2);
+        ctx.arc(w * 0.14, -h * 0.18, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.arc(0, -h * 0.12, w * 0.14, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(-w * 0.2, h * 0.2, 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#60a5fa";
+        ctx.fillRect(w * 0.05, h * 0.14, 4, 3);
+        ctx.fillStyle = "#f87171";
+        ctx.beginPath();
+        ctx.arc(w * 0.24, h * 0.24, 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        return;
+      }
+
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(x, y, radius * 0.85, radius * 1.15, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      drawAccessory(x, y - 2, accessory, 0.6);
+    }
+
+    function drawFactory(now) {
+      const W = canvas.width;
+      const H = canvas.height;
+      const ownedIds = getOwnedChickenIds();
+      const collectorWorldY = getCollectorWorldY(ownedIds.length);
+      const maxScroll = Math.max(0, collectorWorldY + 115 - H);
+      scrollY = Math.max(0, Math.min(maxScroll, scrollY));
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = save.decor1 ? "#77b84c" : "#86c656";
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+      for (let gx = 24; gx < W; gx += 100) {
+        for (let gy = 30 - (scrollY % 95); gy < H; gy += 95) {
+          ctx.beginPath();
+          ctx.ellipse(gx, gy, 22, 9, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      const mainBeltW = Math.min(112, W * 0.27);
+      const mainBeltX = W * 0.56 - mainBeltW / 2;
+      const beltTopScreen = 10 - scrollY;
+      const beltBottomScreen = collectorWorldY - scrollY;
+
+      ctx.fillStyle = "#e6a15c";
+      ctx.beginPath();
+      ctx.roundRect(mainBeltX - 4, beltTopScreen, mainBeltW + 8, beltBottomScreen - beltTopScreen + 10, 10);
+      ctx.fill();
+
+      ctx.fillStyle = "#525e70";
+      ctx.fillRect(mainBeltX, beltTopScreen + 4, mainBeltW, beltBottomScreen - beltTopScreen + 2);
+
+      ctx.strokeStyle = "rgba(226, 232, 240, 0.22)";
+      ctx.lineWidth = 1.8;
+      for (let y = beltTopScreen + beltOffset; y < beltBottomScreen; y += 26) {
+        ctx.beginPath();
+        ctx.moveTo(mainBeltX + 6, y);
+        ctx.lineTo(mainBeltX + mainBeltW - 6, y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "#7c8b9e";
+      ctx.fillRect(0, beltBottomScreen, W, H - beltBottomScreen + 200);
+
+      const boxW = mainBeltW + 26;
+      const boxX = mainBeltX - 13;
+      const boxY = beltBottomScreen - 6;
+      ctx.fillStyle = "#dec199";
+      ctx.beginPath();
+      ctx.roundRect(boxX, boxY, boxW, 42, 6);
+      ctx.fill();
+      ctx.strokeStyle = "#a68256";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      chickenHitboxes = [];
+
+      ownedIds.forEach((id, idx) => {
+        const ch = CHICKENS[id];
+        const st = getChickenState(id);
+        const rowY = getChickenRowWorldY(idx) - scrollY;
+        if (rowY < -95 || rowY > H + 95) return;
+
+        const nestX = mainBeltX - 88;
+        const sideBeltStartX = nestX + 26;
+        const sideBeltEndX = mainBeltX;
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillRect(sideBeltStartX, rowY - 10, sideBeltEndX - sideBeltStartX, 20);
+        ctx.strokeStyle = "rgba(255,255,255,0.28)";
+        ctx.lineWidth = 1.5;
+        for (let sx = sideBeltStartX + (beltOffset % 16); sx < sideBeltEndX; sx += 16) {
+          ctx.beginPath();
+          ctx.moveTo(sx, rowY - 8);
+          ctx.lineTo(sx, rowY + 8);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = ch.cushionColor;
+        ctx.beginPath();
+        ctx.roundRect(nestX - 28, rowY - 18, 54, 36, 10);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.8)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        const interval = getChickenIntervalMs(id);
+        const elapsed = now - (chickenTimers[id] || now);
+        const pulse = elapsed > interval * 0.88 ? Math.sin(now * 0.03) * 1.5 : 0;
+
+        ctx.fillStyle = ch.bodyColor;
+        ctx.beginPath();
+        ctx.ellipse(nestX - 2, rowY - 2 + pulse, 21, 15, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(nestX - 18, rowY - 12 + pulse, 9.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f87171";
+        ctx.beginPath();
+        ctx.arc(nestX - 18, rowY - 22 + pulse, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath();
+        ctx.moveTo(nestX - 27, rowY - 12 + pulse);
+        ctx.lineTo(nestX - 33, rowY - 10 + pulse);
+        ctx.lineTo(nestX - 27, rowY - 8 + pulse);
+        ctx.closePath();
+        ctx.fill();
+
+        drawAccessory(nestX - 18, rowY - 14 + pulse, ch.accessory, 0.9);
+
+        const cardX = mainBeltX + mainBeltW + 10;
+        const cardW = Math.min(104, W - cardX - 8);
+        if (cardW > 55) {
+          ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+          ctx.beginPath();
+          ctx.roundRect(cardX, rowY - 22, cardW, 44, 9);
+          ctx.fill();
+          ctx.strokeStyle = activeInlineHenId === id ? "#fde047" : "rgba(148,163,184,0.4)";
+          ctx.lineWidth = activeInlineHenId === id ? 2 : 1;
+          ctx.stroke();
+
+          ctx.fillStyle = "#fde047";
+          ctx.font = "bold 10px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(`V.${st.valLvl} | S.${st.spdLvl}`, cardX + cardW / 2, rowY - 8);
+
+          ctx.fillStyle = "#e0f2fe";
+          ctx.font = "bold 10px sans-serif";
+          ctx.fillText(`$${formatNum(getChickenEggValue(id, now))}`, cardX + cardW / 2, rowY + 6);
+
+          const perSec = getChickenEggValue(id, now) / (interval / 1000);
+          ctx.fillStyle = "#86efac";
+          ctx.font = "bold 9.5px sans-serif";
+          ctx.fillText(`${formatNum(perSec)}/s`, cardX + cardW / 2, rowY + 18);
+        }
+
+        chickenHitboxes.push({
+          id,
+          index: idx,
+          x: 8,
+          y: rowY - 34,
+          w: W - 16,
+          h: 68
+        });
+      });
+
+      const permitWorldY = getChickenRowWorldY(ownedIds.length);
+      const permitScreenY = permitWorldY - scrollY;
+      permitHitbox = null;
+      if (permitScreenY > -50 && permitScreenY < H + 40) {
+        const permitCost = getPermitCost();
+        ctx.fillStyle = "rgba(71, 55, 42, 0.85)";
+        ctx.fillRect(0, permitScreenY - 22, W, 44);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("GET BUILDING PERMIT", W * 0.56, permitScreenY - 8);
+
+        const btnW = 92;
+        const btnH = 20;
+        const btnX = W * 0.56 - btnW / 2;
+        const btnY = permitScreenY - 4;
+
+        ctx.fillStyle = save.cash >= permitCost ? "#f59e0b" : "#64748b";
+        ctx.beginPath();
+        ctx.roundRect(btnX, btnY, btnW, btnH, 6);
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 10.5px sans-serif";
+        ctx.fillText(`💵 $${formatNum(permitCost)}`, W * 0.56, btnY + 14);
+
+        permitHitbox = { x: btnX - 10, y: permitScreenY - 22, w: btnW + 20, h: 44, cost: permitCost };
+      }
+
+      for (const se of sideBeltEggs) {
+        const idx = ownedIds.indexOf(se.chickenId);
+        if (idx === -1) continue;
+        const rowY = getChickenRowWorldY(idx) - scrollY;
+        const startX = mainBeltX - 62;
+        const ex = startX + se.progress * (mainBeltX - startX);
+        drawEggOrBMO(ex, rowY, 6, se.color, se.eggTypeId, se.accessory);
+      }
+
+      for (const me of mainBeltEggs) {
+        const sy = me.y - scrollY;
+        if (sy < -24 || sy > H + 24) continue;
+        const sx = mainBeltX + mainBeltW / 2 + me.xJitter;
+        const r = me.eggTypeId === "bmo_secret" ? 11 : me.mult >= 20 ? 8.5 : 6.8;
+        drawEggOrBMO(sx, sy, r, me.color, me.eggTypeId, me.accessory);
+      }
+
+      if (save.decor2) {
+        ctx.fillStyle = "rgba(120, 53, 15, 0.9)";
+        ctx.beginPath();
+        ctx.roundRect(W * 0.5 - 105, 8, 210, 24, 8);
+        ctx.fill();
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = "#fef08a";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("👑 ROYAL EGG EMPIRE 👑", W * 0.5, 24);
+      }
+
+      for (const ft of floatingTexts) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, ft.alpha);
+        ctx.font = "900 11.5px sans-serif";
+        ctx.textAlign = "center";
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 2.5;
+        ctx.strokeText(ft.text, ft.x, ft.y);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        ctx.restore();
+      }
+    }
+
+    function loop(now) {
+      updateSimulation(now);
+      drawFactory(now);
+      requestAnimationFrame(loop);
+    }
+
+    function showInlineUpgradeForChicken(id, rowIndex) {
+      activeInlineHenId = id;
+      inlineAnchorWorldY = getChickenRowWorldY(rowIndex);
+      refreshInlineUpgradeContent();
+      document.getElementById("inlineUpgradeBox").classList.remove("hidden");
+      positionInlineUpgradeBox();
+    }
+
+    function hideInlineUpgrade() {
+      activeInlineHenId = null;
+      document.getElementById("inlineUpgradeBox").classList.add("hidden");
+    }
+
+    function positionInlineUpgradeBox() {
+      if (activeInlineHenId === null) return;
+      const box = document.getElementById("inlineUpgradeBox");
+      if (box.classList.contains("hidden")) return;
+      const screenY = inlineAnchorWorldY - scrollY - 46;
+      const clampedTop = Math.max(10, Math.min(canvas.height - 135, screenY));
+      box.style.top = `${clampedTop}px`;
+      box.style.right = "16px";
+    }
+
+    function refreshInlineUpgradeContent() {
+      if (activeInlineHenId === null) return;
+      const ch = CHICKENS[activeInlineHenId];
+      const st = getChickenState(activeInlineHenId);
+      const isEn = save.lang === "en";
+
+      document.getElementById("inlineHenName").textContent = isEn ? ch.nameEn : ch.nameAr;
+      document.getElementById("inlineHenAbility").textContent = isEn ? ch.ability.en : ch.ability.ar;
+
+      const valCost = getValUpgradeCost(activeInlineHenId);
+      const spdCost = getSpdUpgradeCost(activeInlineHenId);
+
+      document.getElementById("inlineValLabel").textContent =
+        isEn ? `💰 Val (Lv.${st.valLvl})` : `💰 قيمة (Lv.${st.valLvl})`;
+      document.getElementById("inlineValCost").textContent = `$${formatNum(valCost)}`;
+      document.getElementById("inlineValBtn").disabled = save.cash < valCost;
+
+      document.getElementById("inlineSpdLabel").textContent =
+        isEn ? `⚡ Spd (Lv.${st.spdLvl})` : `⚡ سرعة (Lv.${st.spdLvl})`;
+      document.getElementById("inlineSpdCost").textContent = `$${formatNum(spdCost)}`;
+      document.getElementById("inlineSpdBtn").disabled = save.cash < spdCost;
+    }
+
+    function upgradeSelectedVal() {
+      if (activeInlineHenId === null) return;
+      const cost = getValUpgradeCost(activeInlineHenId);
+      if (save.cash < cost) {
+        playSfx("error");
+        return;
+      }
+      playSfx("click");
+      save.cash -= cost;
+      getChickenState(activeInlineHenId).valLvl += 1;
+      persist();
+      refreshInlineUpgradeContent();
+    }
+
+    function upgradeSelectedSpd() {
+      if (activeInlineHenId === null) return;
+      const cost = getSpdUpgradeCost(activeInlineHenId);
+      if (save.cash < cost) {
+        playSfx("error");
+        return;
+      }
+      playSfx("click");
+      save.cash -= cost;
+      getChickenState(activeInlineHenId).spdLvl += 1;
+      persist();
+      refreshInlineUpgradeContent();
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      isDraggingScroll = true;
+      dragStartY = e.clientY;
+      dragMoved = false;
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!isDraggingScroll) return;
+      const dy = e.clientY - dragStartY;
+      if (Math.abs(dy) > 5) dragMoved = true;
+      scrollY -= dy;
+      dragStartY = e.clientY;
+    });
+
+    canvas.addEventListener("pointerup", (e) => {
+      isDraggingScroll = false;
+      if (dragMoved) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      if (permitHitbox && x >= permitHitbox.x && x <= permitHitbox.x + permitHitbox.w && y >= permitHitbox.y && y <= permitHitbox.y + permitHitbox.h) {
+        if (save.cash >= permitHitbox.cost) {
+          playSfx("money");
+          save.cash -= permitHitbox.cost;
+          save.buildingPermits += 1;
+          persist();
+          showToast(`🏗️ Permit #${save.buildingPermits} (+25% Cash)!`);
+        } else {
+          playSfx("error");
+          showToast(save.lang === "en" ? "Not enough cash for permit!" : "فلوسك لا تكفي لرخصة البناء!");
+        }
+        return;
+      }
+
+      for (const hb of chickenHitboxes) {
+        if (x >= hb.x && x <= hb.x + hb.w && y >= hb.y && y <= hb.y + hb.h) {
+          playSfx("click");
+          showInlineUpgradeForChicken(hb.id, hb.index);
+          return;
+        }
+      }
+    });
+
+    function collectBoxCash() {
+      if (save.boxCash <= 0) {
+        playSfx("error");
+        showToast(save.lang === "en" ? "Box is empty!" : "الصندوق فارغ حالياً!");
+        return;
+      }
+      playSfx("money");
+      const collected = save.boxCash;
+      save.cash += collected;
+      save.boxCash = 0;
+      persist();
+      showToast(`💵 +$${formatNum(collected)} COLLECTED!`);
+    }
+
+    function renderSettingsModal() {
+      const isEn = save.lang === "en";
+      document.getElementById("settingsModalTitle").textContent = isEn ? "⚙️ Settings" : "⚙️ الإعدادات";
+      document.getElementById("settingsModalBody").innerHTML = `
+        <div class="card">
+          <div class="card-info">
+            <h4>🎵 ${isEn ? "Background Music" : "موسيقى الخلفية"}</h4>
+            <p>${save.musicEnabled ? (isEn ? "ON (Every 22m)" : "شغالة (تُعاد كل 22 دقيقة)") : (isEn ? "OFF" : "متوقفة")}</p>
+          </div>
+          <button class="action-btn ${save.musicEnabled ? "gold" : ""}" onclick="toggleMusic()">
+            ${save.musicEnabled ? (isEn ? "Turn OFF" : "إيقاف") : (isEn ? "Turn ON" : "تشغيل")}
+          </button>
+        </div>
+        <div class="card">
+          <div class="card-info">
+            <h4>🌐 ${isEn ? "Language" : "اللغة"}</h4>
+            <p>${isEn ? "English" : "العربية"}</p>
+          </div>
+          <button class="action-btn blue" onclick="toggleLang(); renderSettingsModal();">
+            ${isEn ? "العربية" : "English"}
+          </button>
+        </div>
+      `;
+    }
+
+    function toggleMusic() {
+      playSfx("click");
+      save.musicEnabled = !save.musicEnabled;
+      syncBgmState();
+      persist();
+      renderSettingsModal();
+    }
+
+    function renderResearchModal() {
+      const isEn = save.lang === "en";
+      document.getElementById("researchModalTitle").textContent =
+        isEn ? "🔬 Research Lab" : "🔬 مركز الأبحاث";
+
+      const items = [
+        {
+          key: "beltSpeed",
+          titleAr: "⚙️ سرعة السيور والإنتاج",
+          titleEn: "⚙️ Belt & Lay Speed",
+          descAr: "+4% سرعة إضافية لكل مستوى",
+          descEn: "+4% speed per level"
+        },
+        {
+          key: "eggValue",
+          titleAr: "📈 مضاعف قيمة البيض",
+          titleEn: "📈 Global Egg Value",
+          descAr: "+20% أرباح عالمية لكل مستوى",
+          descEn: "+20% global cash per level"
+        },
+        {
+          key: "rarityLuck",
+          titleAr: "👾 حظ النوادر وبيضة BMO",
+          titleEn: "👾 Rarity & BMO Luck",
+          descAr: "+25% فرصة للبيض النادر والأسطوري وBMO",
+          descEn: "+25% rare/secret egg odds per level"
+        },
+        {
+          key: "idleBoost",
+          titleAr: "💤 كفاءة أرباح الغياب",
+          titleEn: "💤 Idle Earnings Boost",
+          descAr: "+25% دخل إضافي أثناء الغياب",
+          descEn: "+25% offline cash per level"
+        }
+      ];
+
+      document.getElementById("researchModalBody").innerHTML = items.map((it) => {
+        const lvl = save.researchUpgrades[it.key] || 0;
+        const cost = getResearchCost(it.key);
+        return `
+          <div class="card">
+            <div class="card-info">
+              <h4>${isEn ? it.titleEn : it.titleAr} (Lv.${lvl})</h4>
+              <p>${isEn ? it.descEn : it.descAr}</p>
+            </div>
+            <button class="action-btn blue" ${save.researchCoins < cost ? "disabled" : ""} onclick="buyResearchUpgrade('${it.key}')">
+              🔵 ${cost}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buyResearchUpgrade(key) {
+      const cost = getResearchCost(key);
+      if (save.researchCoins < cost) {
+        playSfx("error");
+        return;
+      }
+      playSfx("money");
+      save.researchCoins -= cost;
+      save.researchUpgrades[key] = (save.researchUpgrades[key] || 0) + 1;
+      persist();
+      renderResearchModal();
+      showToast("🔬 Research Upgraded!");
+    }
+
+    function renderIndexModal() {
+      const isEn = save.lang === "en";
+      document.getElementById("indexModalTitle").textContent = isEn ? "📖 Egg Index" : "📖 فهرس أنواع البيض";
+
+      const grid = document.createElement("div");
+      grid.className = "index-grid";
+
+      for (const egg of EGG_TYPES_INDEX) {
+        const unlocked = !!save.unlockedEggs[egg.id];
+        const count = save.eggCounts[egg.id] || 0;
+        const card = document.createElement("div");
+        card.className = "egg-index-card" + (egg.id === "bmo_secret" ? " secret-card" : "");
+
+        const badgeClass = `r-${egg.rarity}`;
+        const rarityLabel = isEn ? egg.rEn : egg.rAr;
+        const nameLabel = unlocked ? (isEn ? egg.nameEn : egg.nameAr) : (isEn ? "???" : "غير مكتشف");
+
+        card.innerHTML = `
+          <span class="rarity-badge ${badgeClass}">${rarityLabel}</span>
+          <strong style="font-size:12.5px;margin-top:3px;">${nameLabel}</strong>
+          <span style="font-size:11px;color:#cbd5e1;">${isEn ? "Multiplier:" : "المضاعف:"} <strong>x${egg.mult}</strong></span>
+          <span style="font-size:11px;color:#fde047;">${isEn ? "Collected:" : "تم جمعه:"} <strong>${count}</strong></span>
+        `;
+        grid.appendChild(card);
+      }
+
+      const body = document.getElementById("indexModalBody");
+      body.innerHTML = "";
+      body.appendChild(grid);
+    }
+
+    function renderChickensListModal() {
+      const isEn = save.lang === "en";
+      const body = document.getElementById("chickensModalBody");
+      body.innerHTML = "";
+
+      for (const ch of CHICKENS) {
+        const st = getChickenState(ch.id);
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const info = document.createElement("div");
+        info.className = "card-info";
+        info.innerHTML = `
+          <h4>${isEn ? ch.nameEn : ch.nameAr} ${st.owned ? "✅" : ""}</h4>
+          <p>${isEn ? "Base:" : "الأساسي:"} $${formatNum(ch.baseValue)} | ${(ch.baseIntervalMs / 1000).toFixed(1)}s</p>
+          <span class="ability-tag">${isEn ? ch.ability.en : ch.ability.ar}</span>
+        `;
+
+        const btn = document.createElement("button");
+        btn.className = "action-btn" + (st.owned ? " gold" : "");
+        if (st.owned) {
+          btn.textContent = isEn ? "On Field" : "في الساحة";
+          btn.onclick = () => {
+            playSfx("click");
+            closeModal("chickens");
+            const idx = getOwnedChickenIds().indexOf(ch.id);
+            if (idx >= 0) {
+              scrollY = Math.max(0, getChickenRowWorldY(idx) - 90);
+              showInlineUpgradeForChicken(ch.id, idx);
+            }
+          };
+        } else {
+          btn.textContent = `$${formatNum(ch.price)}`;
+          btn.disabled = save.cash < ch.price;
+          btn.onclick = () => {
+            if (save.cash < ch.price) {
+              playSfx("error");
+              return;
+            }
+            playSfx("money");
+            save.cash -= ch.price;
+            st.owned = true;
+            chickenTimers[ch.id] = performance.now();
+            persist();
+            renderChickensListModal();
+            showToast(`🐔 ${isEn ? ch.nameEn : ch.nameAr}`);
+          };
+        }
+
+        card.appendChild(info);
+        card.appendChild(btn);
+        body.appendChild(card);
+      }
+    }
+
+    function renderShopModal() {
+      const isEn = save.lang === "en";
+      const incomePerSec = Math.max(1, getTotalIncomePerSec());
+      const warp1h = Math.round(incomePerSec * 3600);
+      const warp6h = Math.round(incomePerSec * 21600);
+      const warp24h = Math.round(incomePerSec * 86400);
+
+      document.getElementById("shopModalTitle").textContent = isEn ? "💎 GEM SHOP" : "💎 متجر الألماس";
+
+      document.getElementById("shopModalBody").innerHTML = `
+        <div class="section-ribbon">TIME WARP</div>
+        <div class="shop-grid-3">
+          <div class="shop-pack-card">
+            <div class="pack-top">💵 $${formatNum(warp1h)}</div>
+            <div class="pack-art">💵📦</div>
+            <div class="pack-sub">1h</div>
+            <button class="gem-buy-pill" ${save.gems < 120 ? "disabled" : ""} onclick="buyTimeWarp(${warp1h}, 120)">💎 120</button>
+          </div>
+          <div class="shop-pack-card">
+            <div class="pack-top">💵 $${formatNum(warp6h)}</div>
+            <div class="pack-art">💵📦✨</div>
+            <div class="pack-sub">6h</div>
+            <button class="gem-buy-pill" ${save.gems < 260 ? "disabled" : ""} onclick="buyTimeWarp(${warp6h}, 260)">💎 260</button>
+          </div>
+          <div class="shop-pack-card">
+            <div class="pack-top">💵 $${formatNum(warp24h)}</div>
+            <div class="pack-art">💵👑</div>
+            <div class="pack-sub">24h</div>
+            <button class="gem-buy-pill" ${save.gems < 750 ? "disabled" : ""} onclick="buyTimeWarp(${warp24h}, 750)">💎 750</button>
+          </div>
+        </div>
+
+        <div class="section-ribbon">PROFIT BOOST</div>
+        <div class="shop-grid-3">
+          <div class="shop-pack-card">
+            <div class="pack-top">30m</div>
+            <div class="pack-art">⬡ x2</div>
+            <div class="pack-sub">x2 Cash</div>
+            <button class="gem-buy-pill" ${save.gems < 90 ? "disabled" : ""} onclick="buyProfitBoost(30 * 60, 90)">💎 90</button>
+          </div>
+          <div class="shop-pack-card">
+            <div class="pack-top">12h</div>
+            <div class="pack-art">⬡ x2</div>
+            <div class="pack-sub">x2 Cash</div>
+            <button class="gem-buy-pill" ${save.gems < 380 ? "disabled" : ""} onclick="buyProfitBoost(12 * 3600, 380)">💎 380</button>
+          </div>
+          <div class="shop-pack-card">
+            <div class="pack-top">7d</div>
+            <div class="pack-art">⬡ x2</div>
+            <div class="pack-sub">x2 Cash</div>
+            <button class="gem-buy-pill" ${save.gems < 950 ? "disabled" : ""} onclick="buyProfitBoost(7 * 86400, 950)">💎 950</button>
+          </div>
+        </div>
+
+        <div class="section-ribbon">RESEARCH COIN</div>
+        <div class="shop-grid-3">
+          <div class="shop-pack-card">
+            <div class="pack-top">🔵 100</div>
+            <div class="pack-art">🔵🪙</div>
+            <div class="pack-sub">+100</div>
+            <button class="gem-buy-pill" ${save.gems < 130 ? "disabled" : ""} onclick="buyResearchCoins(100, 130)">💎 130</button>
+          </div>
+          <div class="shop-pack-card">
+            <div class="pack-top">🔵 200</div>
+            <div class="pack-art">🔵🪙🪙</div>
+            <div class="pack-sub">+200</div>
+            <button class="gem-buy-pill" ${save.gems < 240 ? "disabled" : ""} onclick="buyResearchCoins(200, 240)">💎 240</button>
+          </div>
+          <div class="shop-pack-card">
+            <div class="pack-top">🔵 800</div>
+            <div class="pack-art">🔵👑</div>
+            <div class="pack-sub">+800</div>
+            <button class="gem-buy-pill" ${save.gems < 780 ? "disabled" : ""} onclick="buyResearchCoins(800, 780)">💎 780</button>
+          </div>
+        </div>
+
+        <div class="section-ribbon">${isEn ? "DECOR" : "زينة"}</div>
+        <div class="card">
+          <div class="card-info">
+            <h4>🏮 ${isEn ? "Decor 1 (1.3x)" : "زينة 1 (1.3x)"}</h4>
+            <p>${isEn ? "Soft garden & +1.3x cash" : "عشب هادئ + 1.3x فلوس"}</p>
+          </div>
+          <button class="action-btn gem" ${save.decor1 || save.gems < 220 ? "disabled" : ""} onclick="buyDecor(1, 220)">
+            ${save.decor1 ? "✅" : "220 💎"}
+          </button>
+        </div>
+        <div class="card">
+          <div class="card-info">
+            <h4>👑 ${isEn ? "Decor 2 (1.6x)" : "زينة 2 (1.6x)"}</h4>
+            <p>${isEn ? "Royal banner & +1.6x cash" : "لافتة ملكية + 1.6x فلوس"}</p>
+          </div>
+          <button class="action-btn gem" ${save.decor2 || save.gems < 450 ? "disabled" : ""} onclick="buyDecor(2, 450)">
+            ${save.decor2 ? "✅" : "450 💎"}
+          </button>
+        </div>
+      `;
+    }
+
+    function buyTimeWarp(amount, gemCost) {
+      if (save.gems < gemCost) {
+        playSfx("error");
+        return;
+      }
+      playSfx("money");
+      save.gems -= gemCost;
+      save.cash += amount;
+      persist();
+      renderShopModal();
+      showToast(`⏩ +$${formatNum(amount)}`);
+    }
+
+    function buyProfitBoost(seconds, gemCost) {
+      if (save.gems < gemCost) {
+        playSfx("error");
+        return;
+      }
+      playSfx("money");
+      save.gems -= gemCost;
+      cash2xUntil = Math.max(cash2xUntil, performance.now()) + seconds * 1000;
+      persist();
+      renderShopModal();
+      showToast("⚡ x2 Profit Boost!");
+    }
+
+    function buyResearchCoins(coins, gemCost) {
+      if (save.gems < gemCost) {
+        playSfx("error");
+        return;
+      }
+      playSfx("money");
+      save.gems -= gemCost;
+      save.researchCoins += coins;
+      persist();
+      renderShopModal();
+      showToast(`🔵 +${coins} Research Coins`);
+    }
+
+    function buyDecor(num, cost) {
+      if (save.gems < cost) {
+        playSfx("error");
+        return;
+      }
+      playSfx("money");
+      save.gems -= cost;
+      save["decor" + num] = true;
+      persist();
+      renderShopModal();
+      showToast("✅ Purchased!");
+    }
+
+    function renderDailyModal() {
+      const isEn = save.lang === "en";
+      const eligible = !save.lastDailyAt || Date.now() - save.lastDailyAt >= 86400000;
+      const nextReward = DAILY_REWARDS[save.dailyClaimed.length % DAILY_REWARDS.length];
+
+      let html = `
+        <div class="card">
+          <div class="card-info">
+            <h4>📅 ${isEn ? "Daily Login Reward" : "جائزة الدخول اليومي"}</h4>
+            <p>${isEn ? "Next:" : "الجائزة:"} $${formatNum(nextReward.cash)} + ${nextReward.gems} 💎</p>
+          </div>
+          <button class="action-btn gold" ${!eligible ? "disabled" : ""} onclick="claimDaily()">
+            ${eligible ? (isEn ? "Claim" : "استلام") : "✅"}
+          </button>
+        </div>
+      `;
+
+      for (const r of DAILY_REWARDS) {
+        const done = save.dailyClaimed.includes(r.day);
+        html += `
+          <div class="card">
+            <div class="card-info">
+              <h4>${isEn ? `Day ${r.day}` : `اليوم ${r.day}`} ${done ? "✅" : ""}</h4>
+              <p>$${formatNum(r.cash)} + ${r.gems} 💎</p>
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById("dailyModalBody").innerHTML = html;
+    }
+
+    function claimDaily() {
+      if (save.lastDailyAt && Date.now() - save.lastDailyAt < 86400000) {
+        playSfx("error");
+        return;
+      }
+      playSfx("money");
+      const r = DAILY_REWARDS[save.dailyClaimed.length % DAILY_REWARDS.length];
+      save.cash += Math.round(r.cash * getGlobalCashMult());
+      save.gems += Math.round(r.gems * getGlobalGemMult());
+      if (!save.dailyClaimed.includes(r.day)) save.dailyClaimed.push(r.day);
+      save.lastDailyAt = Date.now();
+      persist();
+      renderDailyModal();
+      showToast(`📅 +$${formatNum(r.cash)} & +${r.gems}💎`);
+    }
+
+    function renderRebirthModal() {
+      const isEn = save.lang === "en";
+      const gain = Math.max(1, Math.floor(save.cash / 50000) + Math.floor(save.eggsTotal / 200));
+      const canRebirth = save.cash >= 25000 || save.eggsTotal >= 100;
+
+      document.getElementById("rebirthModalBody").innerHTML = `
+        <div class="card">
+          <div class="card-info">
+            <h4>♻️ ${isEn ? `Current Rebirths: ${save.rebirths}` : `عدد مرات إعادة الحياة: ${save.rebirths}`}</h4>
+            <p>${isEn ? `Permanent Multiplier: ${(1 + save.rebirths).toFixed(1)}x` : `المضاعف الدائم الحالي: ${(1 + save.rebirths).toFixed(1)}x`}</p>
+            <p>${isEn ? `Gain on Rebirth: +${gain} Rebirth` : `ستحصل الآن على: +${gain} Rebirth`}</p>
+          </div>
+          <button class="action-btn rose" ${!canRebirth ? "disabled" : ""} onclick="doRebirth(${gain})">
+            Rebirth
+          </button>
+        </div>
+      `;
+    }
+
+    function doRebirth(gain) {
+      playSfx("money");
+      save.rebirths += gain;
+      save.cash = 0;
+      save.boxCash = 0;
+      save.eggsTotal = 0;
+      save.buildingPermits = 0;
+      save.chickensState = { 0: { owned: true, valLvl: 1, spdLvl: 1 } };
+      hideInlineUpgrade();
+      mainBeltEggs = [];
+      sideBeltEggs = [];
+      scrollY = 0;
+      persist();
+      renderRebirthModal();
+      showToast(`♻️ +${gain} Rebirth!`);
+    }
+
+    function redeemCode() {
+      const inputEl = document.getElementById("codeInput");
+      const code = inputEl.value.trim().toUpperCase();
+      if (!code) {
+        playSfx("error");
+        return;
+      }
+
+      const reward = REWARD_CODES[code];
+      if (!reward) {
+        playSfx("error");
+        showToast(save.lang === "en" ? "❌ Invalid Code" : "❌ كود غير صحيح");
+        return;
+      }
+
+      if (save.usedCodes.includes(code)) {
+        playSfx("error");
+        showToast(save.lang === "en" ? "⛔ Used once per lifetime!" : "⛔ هذا الكود يُستخدم مرة واحدة فقط في العمر!");
+        return;
+      }
+
+      playSfx("money");
+      save.usedCodes.push(code);
+
+      if (reward.cash) save.cash += reward.cash;
+      if (reward.gems) save.gems += reward.gems;
+      if (reward.research) save.researchCoins += reward.research;
+      if (reward.cash2xSec) cash2xUntil = Math.max(cash2xUntil, performance.now()) + reward.cash2xSec * 1000;
+      if (reward.gem2xSec) gem2xUntil = Math.max(gem2xUntil, performance.now()) + reward.gem2xSec * 1000;
+
+      inputEl.value = "";
+      persist();
+      showToast(reward.label);
+    }
+
+    function openModal(name) {
+      if (name === "chickens") renderChickensListModal();
+      if (name === "index") renderIndexModal();
+      if (name === "research") renderResearchModal();
+      if (name === "settings") renderSettingsModal();
+      if (name === "shop") renderShopModal();
+      if (name === "daily") renderDailyModal();
+      if (name === "rebirth") renderRebirthModal();
+      document.getElementById("modal-" + name).classList.remove("hidden");
+    }
+
+    function closeModal(name) {
+      document.getElementById("modal-" + name).classList.add("hidden");
+    }
+
+    function closeModalOnBg(e, name) {
+      if (e.target.id === "modal-" + name) {
+        playSfx("click");
+        closeModal(name);
+      }
+    }
+
+    function toggleLang() {
+      playSfx("click");
+      save.lang = save.lang === "ar" ? "en" : "ar";
+      document.documentElement.lang = save.lang;
+      document.documentElement.dir = save.lang === "ar" ? "rtl" : "ltr";
+      refreshInlineUpgradeContent();
+      persist();
+    }
+
+    function updateHudValues() {
+      const isEn = save.lang === "en";
+      document.getElementById("titleGameName").textContent = isEn ? "Egg Empire" : "امبراطورية البيض";
+      document.getElementById("playStartBtn").textContent = isEn ? "PLAY" : "ابدأ اللعب";
+      document.getElementById("titleLangBtn").textContent = isEn ? "عربي" : "EN";
+      document.getElementById("titleSettingsBtn").textContent = isEn ? "⚙️ Settings" : "⚙️ الإعدادات";
+
+      document.getElementById("gemDisplay").textContent = formatNum(save.gems);
+      document.getElementById("cashDisplay").textContent = `$${formatNum(save.cash)}`;
+      document.getElementById("researchDisplay").textContent = formatNum(save.researchCoins);
+      document.getElementById("boxCashDisplay").textContent = `$${formatNum(save.boxCash)}`;
+      document.getElementById("rebirthChip").textContent = `♻️ ${save.rebirths}`;
+
+      const ownedCount = getOwnedChickenIds().length;
+      document.getElementById("ownedCountBadge").textContent = `${ownedCount}/55`;
+
+      document.getElementById("lblIndexShort").textContent = isEn ? "Index" : "فهرس";
+      document.getElementById("lblResearchShort").textContent = isEn ? "Lab" : "أبحاث";
+      document.getElementById("lblDailyShort").textContent = isEn ? "Daily" : "يومي";
+      document.getElementById("navChickens").textContent = isEn ? "🐔 55 Hens" : "🐔 55 دجاجة";
+      document.getElementById("navIndex").textContent = isEn ? "📖 Index" : "📖 الفهرس";
+      document.getElementById("navShop").textContent = isEn ? "💎 Shop" : "💎 المتجر";
+      document.getElementById("navRebirth").textContent = isEn ? "♻️ Rebirth" : "♻️ Rebirth";
+      document.getElementById("navCodes").textContent = isEn ? "🎟️ Codes" : "🎟️ أكواد";
+    }
+
+    setInterval(() => {
+      save.lastSavedAt = Date.now();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+    }, 5000);
+
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
